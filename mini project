@@ -1,0 +1,53 @@
+Import java.util.Scanner; 
+ 
+Public class Main { 
+ 
+    Public static int knapsack(int[] values, int[] weights, int capacity, int n) { 
+        Int[][] dp = new int[n + 1][capacity + 1]; 
+ 
+         
+        For (int I = 1; I <= n; i++) { 
+            For (int w = 1; w <= capacity; w++) { 
+                If (weights[I – 1] <= w) { 
+                    Dp[i][w] = Math.max(values[I – 1] + dp[I – 1][w – weights[I – 1]], 
+                                        Dp[I – 1][w]); 
+                } else { 
+                    Dp[i][w] = dp[I – 1][w]; 
+                } 
+            } 
+        } 
+ 
+        Return dp[n][capacity]; 
+    } 
+ 
+    Public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+ 
+        System.out.println(“------ 0/1 Knapsack Problem ------“); 
+        System.out.print(“Enter number of items: “); 
+        Int n = sc.nextInt(); 
+ 
+        Int[] values = new int[n]; 
+        Int[] weights = new int[n]; 
+ 
+        System.out.println(“Enter values of items: “); 
+        For (int I = 0; I < n; i++) { 
+            Values[i] = sc.nextInt(); 
+        } 
+ 
+        System.out.println(“Enter weights of items: “); 
+        For (int I = 0; I < n; i++) { 
+            Weights[i] = sc.nextInt(); 
+        } 
+ 
+        System.out.print(“Enter capacity of knapsack: “); 
+        Int capacity = sc.nextInt(); 
+ 
+        Int maxValue = knapsack(values, weights, capacity, n); 
+        System.out.println(“\nMaximum total value that can be obtained = “ + maxValue); 
+ 
+        Sc.close(); 
+    } 
+} 
+ 
+
